@@ -1,0 +1,16 @@
+{
+  "name": "metadata-test",
+  "version": "1.0.0",
+  "description": "This project demonstrates a simple IoT classification task using synthetic data with PyTorch. The goal is to classify IoT device data into different categories.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

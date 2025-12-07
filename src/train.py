@@ -3,9 +3,9 @@ import torch.nn as nn
 import torch.optim as optim
 import random
 import argparse
-from dataset import create_dataloaders
-from utils import save_metrics_to_json
-from model import IoTClassifier
+from src.dataset import create_dataloaders
+from src.utils import save_metrics_to_json
+from src.model import IoTClassifier
 
 def train_one_epoch(model, train_loader, criterion, optimizer):
     model.train()
