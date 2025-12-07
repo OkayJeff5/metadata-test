@@ -1,0 +1,62 @@
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from dataset import create_dataloaders
+from model import IoTClassifier
+
+def train_one_epoch(model, train_loader, criterion, optimizer):
+    model.train()
+    running_loss = 0.0
+    correct = 0
+    total = 0
+
+    for inputs, labels in train_loader:
+        optimizer.zero_grad()
+        outputs = model(inputs).squeeze()
+        loss = criterion(outputs, labels.float())
+        loss.backward()
+        optimizer.step()
+
+        running_loss += loss.item()
+        predicted = (outputs > 0.5).int()
+        correct += (predicted == labels).sum().item()
+        total += labels.size(0)
+
+    accuracy = 100 * correct / total
+    return running_loss / len(train_loader), accuracy
+
+def evaluate(model, test_loader, criterion):
+    model.eval()
+    running_loss = 0.0
+    correct = 0
+    total = 0
+
+    with torch.no_grad():
+        for inputs, labels in test_loader:
+            outputs = model(inputs).squeeze()
+            loss = criterion(outputs, labels.float())
+
+            running_loss += loss.item()
+            predicted = (outputs > 0.5).int()
+            correct += (predicted == labels).sum().item()
+            total += labels.size(0)
+
+    accuracy = 100 * correct / total
+    return running_loss / len(test_loader), accuracy
+
+def main():
+    train_loader, test_loader = create_dataloaders(batch_size=32, train_ratio=0.8)
+    model = IoTClassifier(input_dim=3)
+    criterion = nn.BCEWithLogitsLoss()
+    optimizer = optim.Adam(model.parameters(), lr=1e-3)
+
+    num_epochs = 10
+    for epoch in range(num_epochs):
+        train_loss, train_accuracy = train_one_epoch(model, train_loader, criterion, optimizer)
+        print(f'Epoch {epoch+1}/{num_epochs}, Train Loss: {train_loss:.4f}, Train Accuracy: {train_accuracy:.2f}%')
+
+    test_loss, test_accuracy = evaluate(model, test_loader, criterion)
+    print(f'Test Loss: {test_loss:.4f}, Test Accuracy: {test_accuracy:.2f}%')
+
+if __name__ == "__main__":
+    main()
