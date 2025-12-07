@@ -1,7 +1,9 @@
 import torch
 import torch.nn as nn
 import torch.optim as optim
+import random
 from dataset import create_dataloaders
+from utils import save_metrics_to_json
 from model import IoTClassifier
 
 def train_one_epoch(model, train_loader, criterion, optimizer):
@@ -45,18 +47,38 @@ def evaluate(model, test_loader, criterion):
     return running_loss / len(test_loader), accuracy
 
 def main():
+    # Set random seed for reproducibility
+    random_seed = 42
+    torch.manual_seed(random_seed)
+    random.seed(random_seed)
+
     train_loader, test_loader = create_dataloaders(batch_size=32, train_ratio=0.8)
     model = IoTClassifier(input_dim=3)
     criterion = nn.BCEWithLogitsLoss()
     optimizer = optim.Adam(model.parameters(), lr=1e-3)
 
     num_epochs = 10
+    metrics = {
+        'train_loss': [],
+        'train_accuracy': [],
+        'random_seed': random_seed
+    }
+
     for epoch in range(num_epochs):
+        train_loss, train_accuracy = train_one_epoch(model, train_loader, criterion, optimizer)
+        print(f'Epoch {epoch+1}/{num_epochs}, Train Loss: {train_loss:.4f}, Train Accuracy: {train_accuracy:.2f}%')
+        metrics['train_loss'].append(train_loss)
+        metrics['train_accuracy'].append(train_accuracy)
         train_loss, train_accuracy = train_one_epoch(model, train_loader, criterion, optimizer)
         print(f'Epoch {epoch+1}/{num_epochs}, Train Loss: {train_loss:.4f}, Train Accuracy: {train_accuracy:.2f}%')
 
     test_loss, test_accuracy = evaluate(model, test_loader, criterion)
     print(f'Test Loss: {test_loss:.4f}, Test Accuracy: {test_accuracy:.2f}%')
+    metrics['test_loss'] = test_loss
+    metrics['test_accuracy'] = test_accuracy
+
+    # Save metrics to JSON
+    save_metrics_to_json(metrics, 'results/metrics.json')
 
 if __name__ == "__main__":
     main()
