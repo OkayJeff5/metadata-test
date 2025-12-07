@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 import random
+import argparse
 from dataset import create_dataloaders
 from utils import save_metrics_to_json
 from model import IoTClassifier
@@ -47,17 +48,22 @@ def evaluate(model, test_loader, criterion):
     return running_loss / len(test_loader), accuracy
 
 def main():
-    # Set random seed for reproducibility
+    parser = argparse.ArgumentParser(description='Train IoT Classifier')
+    parser.add_argument('--batch-size', type=int, default=32, help='Batch size for training')
+    parser.add_argument('--epochs', type=int, default=10, help='Number of training epochs')
+    parser.add_argument('--lr', type=float, default=1e-3, help='Learning rate')
+    parser.add_argument('--train-ratio', type=float, default=0.8, help='Ratio of training data')
+    args = parser.parse_args()
     random_seed = 42
     torch.manual_seed(random_seed)
     random.seed(random_seed)
 
-    train_loader, test_loader = create_dataloaders(batch_size=32, train_ratio=0.8)
+    train_loader, test_loader = create_dataloaders(batch_size=args.batch_size, train_ratio=args.train_ratio)
     model = IoTClassifier(input_dim=3)
     criterion = nn.BCEWithLogitsLoss()
-    optimizer = optim.Adam(model.parameters(), lr=1e-3)
+    optimizer = optim.Adam(model.parameters(), lr=args.lr)
 
-    num_epochs = 10
+    num_epochs = args.epochs
     metrics = {
         'train_loss': [],
         'train_accuracy': [],

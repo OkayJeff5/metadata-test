@@ -20,9 +20,14 @@ This project demonstrates a simple IoT classification task using synthetic data 
    pip install -r requirements.txt
    ```
 
-2. Run the classification script:
+2. Generate synthetic IoT data:
    ```
-   python src/iot_classification.py
+   python -m src.generate_iot_data
+   ```
+
+3. Train the model and produce results:
+   ```
+   python -m src.train --batch-size 32 --epochs 10 --lr 0.001 --train-ratio 0.8
    ```
 
 ## Requirements
