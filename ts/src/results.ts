@@ -20,8 +20,13 @@ function displayMetrics(metrics: Metrics): void {
   console.log(`Final Test Loss: ${metrics.test_loss.toFixed(4)}`);
   console.log(`Final Test Accuracy: ${metrics.test_accuracy.toFixed(2)}%`);
   console.log('\nPer-Epoch Training Loss:');
+  const maxLoss = Math.max(...metrics.train_loss);
+  const scaleFactor = 50 / maxLoss; // Scale to a max of 50 characters
+
   metrics.train_loss.forEach((loss, index) => {
-    console.log(`Epoch ${index + 1}: Loss = ${loss.toFixed(4)}`);
+    const numHashes = Math.round(loss * scaleFactor);
+    const bar = '#'.repeat(numHashes);
+    console.log(`Epoch ${index + 1}: Loss = ${loss.toFixed(4)} | ${bar}`);
   });
 }
 

@@ -30,6 +30,16 @@ This project demonstrates a simple IoT classification task using synthetic data 
    python -m src.train --batch-size 32 --epochs 10 --lr 0.001 --train-ratio 0.8
    ```
 
+4. Install TypeScript and ts-node:
+   ```
+   npm install
+   ```
+
+5. Display the model results:
+   ```
+   npx ts-node src/results.ts
+   ```
+
 ## Requirements
 
 - Python 3.x
