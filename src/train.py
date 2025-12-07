@@ -1,4 +1,5 @@
 import torch
+import torch.nn as nn
 import torch.optim as optim
 from model import SimpleNN
 from dataset import get_data_loaders
