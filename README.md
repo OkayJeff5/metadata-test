@@ -37,7 +37,7 @@ This project demonstrates a simple IoT classification task using synthetic data 
 
 5. Display the model results:
    ```
-   npx ts-node src/results.ts
+   npx ts-node ts/src/results.ts
    ```
 
 ## Requirements
