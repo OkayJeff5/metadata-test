@@ -1,0 +1,13 @@
+{
+  "name": "iot-results",
+  "version": "1.0.0",
+  "description": "A script to display IoT model results",
+  "main": "src/results.ts",
+  "scripts": {
+    "start": "ts-node src/results.ts"
+  },
+  "dependencies": {
+    "ts-node": "^10.0.0",
+    "typescript": "^4.0.0"
+  }
+}
